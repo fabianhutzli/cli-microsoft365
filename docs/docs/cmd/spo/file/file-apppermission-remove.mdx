@@ -1,0 +1,56 @@
+import Global from '../../_global.mdx';
+
+# spo file apppermission remove
+
+Removes a specific application permission from a file
+
+## Usage
+
+```sh
+m365 spo file apppermission remove [options]
+```
+
+## Options
+
+```md definition-list
+`-u, --webUrl <webUrl>`
+: URL of the site where the file is located
+
+`--fileId [fileId]`
+: ID of the file. Specify `fileId` or `fileUrl`
+
+`--fileUrl [fileUrl]`
+: Server- or site-relative URL of the file. Specify `fileId` or `fileUrl`
+
+`--appId [appId]`
+: App Id
+
+`-n, --appDisplayName [appDisplayName]`
+: App display name
+
+`--id [id]`
+: ID of the permission to remove
+
+`-f, --force`
+: Don't prompt for confirmation
+```
+
+<Global />
+
+## Examples
+
+Removes all application permissions for application with id _89ea5c94-7736-4e25-95ad-3fa95f62b66e_ on the file with ID _f09c4efe-b8c0-4e89-a166-03418661b89b_
+
+```sh
+m365 spo file apppermission remove --webUrl https://contoso.sharepoint.com/sites/project-x --fileId f09c4efe-b8c0-4e89-a166-03418661b89b --appId 89ea5c94-7736-4e25-95ad-3fa95f62b66e
+```
+
+Removes the application permission with the specified ID on the file with server-relative URL _/sites/project-x/documents/File.docx_
+
+```sh
+m365 spo file apppermission remove --webUrl https://contoso.sharepoint.com/sites/project-x --fileUrl /sites/project-x/documents/File.docx --id aTowaS50fG1zLnNwLmV4dHw4OWVhNWM5NC03NzM2LTRlMjUtOTVhZC0zZmE5NWY2MmI2NmVAZGUzNDhiYzctMWFlYi00NDA2LThjYjMtOTdkYjAyMWNhZGI0
+```
+
+## Response
+
+The command won't return a response on success.

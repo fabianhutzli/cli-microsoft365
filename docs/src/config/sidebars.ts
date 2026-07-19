@@ -2733,6 +2733,31 @@ const sidebars: SidebarsConfig = {
             },
             {
               type: 'doc',
+              label: 'file apppermission add',
+              id: 'cmd/spo/file/file-apppermission-add'
+            },
+            {
+              type: 'doc',
+              label: 'file apppermission get',
+              id: 'cmd/spo/file/file-apppermission-get'
+            },
+            {
+              type: 'doc',
+              label: 'file apppermission list',
+              id: 'cmd/spo/file/file-apppermission-list'
+            },
+            {
+              type: 'doc',
+              label: 'file apppermission remove',
+              id: 'cmd/spo/file/file-apppermission-remove'
+            },
+            {
+              type: 'doc',
+              label: 'file apppermission set',
+              id: 'cmd/spo/file/file-apppermission-set'
+            },
+            {
+              type: 'doc',
               label: 'file archive',
               id: 'cmd/spo/file/file-archive'
             },
@@ -3176,6 +3201,31 @@ const sidebars: SidebarsConfig = {
             },
             {
               type: 'doc',
+              label: 'list apppermission add',
+              id: 'cmd/spo/list/list-apppermission-add'
+            },
+            {
+              type: 'doc',
+              label: 'list apppermission get',
+              id: 'cmd/spo/list/list-apppermission-get'
+            },
+            {
+              type: 'doc',
+              label: 'list apppermission list',
+              id: 'cmd/spo/list/list-apppermission-list'
+            },
+            {
+              type: 'doc',
+              label: 'list apppermission remove',
+              id: 'cmd/spo/list/list-apppermission-remove'
+            },
+            {
+              type: 'doc',
+              label: 'list apppermission set',
+              id: 'cmd/spo/list/list-apppermission-set'
+            },
+            {
+              type: 'doc',
               label: 'list contenttype add',
               id: 'cmd/spo/list/list-contenttype-add'
             },
@@ -3342,6 +3392,31 @@ const sidebars: SidebarsConfig = {
               type: 'doc',
               label: 'listitem add',
               id: 'cmd/spo/listitem/listitem-add'
+            },
+            {
+              type: 'doc',
+              label: 'listitem apppermission add',
+              id: 'cmd/spo/listitem/listitem-apppermission-add'
+            },
+            {
+              type: 'doc',
+              label: 'listitem apppermission get',
+              id: 'cmd/spo/listitem/listitem-apppermission-get'
+            },
+            {
+              type: 'doc',
+              label: 'listitem apppermission list',
+              id: 'cmd/spo/listitem/listitem-apppermission-list'
+            },
+            {
+              type: 'doc',
+              label: 'listitem apppermission remove',
+              id: 'cmd/spo/listitem/listitem-apppermission-remove'
+            },
+            {
+              type: 'doc',
+              label: 'listitem apppermission set',
+              id: 'cmd/spo/listitem/listitem-apppermission-set'
             },
             {
               type: 'doc',

@@ -1,0 +1,108 @@
+import Global from '../../_global.mdx';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+# spo file apppermission set
+
+Updates a specific application permission for a file
+
+## Usage
+
+```sh
+m365 spo file apppermission set [options]
+```
+
+## Options
+
+```md definition-list
+`-u, --webUrl <webUrl>`
+: URL of the site where the file is located
+
+`--fileId [fileId]`
+: ID of the file. Specify `fileId` or `fileUrl`
+
+`--fileUrl [fileUrl]`
+: Server- or site-relative URL of the file. Specify `fileId` or `fileUrl`
+
+`--id [id]`
+: ID of the permission to update. Specify `id`, `appId` or `appDisplayName`
+
+`--appId [appId]`
+: Client ID of the Microsoft Entra app for which to update permissions. Specify `id`, `appId` or `appDisplayName`
+
+`-n, --appDisplayName [appDisplayName]`
+: Display name of the Microsoft Entra app for which to update permissions. Specify `id`, `appId` or `appDisplayName`
+
+`-p, --permission <permission>`
+: Permission to grant (`read`, `write` or `owner`)
+```
+
+<Global />
+
+## Examples
+
+Updates a specific application permission to _owner_ for the file with server-relative URL _/sites/project-x/documents/File.docx_ with permission id _aTowaS50fG1zLnNwLmV4dHw4OWVhNWM5NC03NzM2LTRlMjUtOTVhZC0zZmE5NWY2MmI2NmVAZGUzNDhiYzctMWFlYi00NDA2LThjYjMtOTdkYjAyMWNhZGI0_
+
+```sh
+m365 spo file apppermission set --webUrl https://contoso.sharepoint.com/sites/project-x --fileUrl /sites/project-x/documents/File.docx --id aTowaS50fG1zLnNwLmV4dHw4OWVhNWM5NC03NzM2LTRlMjUtOTVhZC0zZmE5NWY2MmI2NmVAZGUzNDhiYzctMWFlYi00NDA2LThjYjMtOTdkYjAyMWNhZGI0 --permission owner
+```
+
+Updates a specific application permission to _read_ for the file with ID _f09c4efe-b8c0-4e89-a166-03418661b89b_ for an application called _Foo_
+
+```sh
+m365 spo file apppermission set --webUrl https://contoso.sharepoint.com/sites/project-x --fileId f09c4efe-b8c0-4e89-a166-03418661b89b --appDisplayName Foo --permission read
+```
+
+## Response
+
+<Tabs>
+  <TabItem value="JSON">
+
+  ```json
+  {
+    "id": "aTowaS50fG1zLnNwLmV4dHw1Yzg5ZmJiZi02NzBlLTQ4ZTctYTBiYy1mYTg5NDJjODk1YTJAMWU4NTJiNDktYmY0Yi00YmE1LWJjZDQtYThjNDcwNmM4ZWQ0",
+    "roles": [
+      "read"
+    ],
+    "grantedToV2": {
+      "application": {
+        "id": "5c89fbbf-670e-48e7-a0bc-fa8942c895a2"
+      }
+    }
+  }
+  ```
+
+  </TabItem>
+  <TabItem value="Text">
+
+  ```text
+  grantedToV2: {"application":{"id":"5c89fbbf-670e-48e7-a0bc-fa8942c895a2"}}
+  id         : aTowaS50fG1zLnNwLmV4dHw1Yzg5ZmJiZi02NzBlLTQ4ZTctYTBiYy1mYTg5NDJjODk1YTJAMWU4NTJiNDktYmY0Yi00YmE1LWJjZDQtYThjNDcwNmM4ZWQ0
+  roles      : ["read"]
+  ```
+
+  </TabItem>
+  <TabItem value="CSV">
+
+  ```csv
+  id
+  aTowaS50fG1zLnNwLmV4dHw1Yzg5ZmJiZi02NzBlLTQ4ZTctYTBiYy1mYTg5NDJjODk1YTJAMWU4NTJiNDktYmY0Yi00YmE1LWJjZDQtYThjNDcwNmM4ZWQ0
+  ```
+
+  </TabItem>
+  <TabItem value="Markdown">
+
+  ```md
+  # spo file apppermission set --webUrl "https://contoso.sharepoint.com/sites/project-x" --fileId "f09c4efe-b8c0-4e89-a166-03418661b89b" --appDisplayName "Foo" --permission "read"
+
+  Date: 2026-07-19
+
+  ## aTowaS50fG1zLnNwLmV4dHw1Yzg5ZmJiZi02NzBlLTQ4ZTctYTBiYy1mYTg5NDJjODk1YTJAMWU4NTJiNDktYmY0Yi00YmE1LWJjZDQtYThjNDcwNmM4ZWQ0
+
+  Property | Value
+  ---------|-------
+  id | aTowaS50fG1zLnNwLmV4dHw1Yzg5ZmJiZi02NzBlLTQ4ZTctYTBiYy1mYTg5NDJjODk1YTJAMWU4NTJiNDktYmY0Yi00YmE1LWJjZDQtYThjNDcwNmM4ZWQ0
+  ```
+
+  </TabItem>
+</Tabs>
